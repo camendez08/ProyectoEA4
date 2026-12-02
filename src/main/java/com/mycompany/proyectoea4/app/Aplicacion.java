@@ -11,22 +11,32 @@ public class Aplicacion {
 
     public static void main(String[] args) {
 
+        // Regla de descuento implementada mediante expresión lambda
         ReglaDescuento reglaDescuento = monto ->
                 monto > 10 ? monto * 0.85 : monto;
 
         CalculadoraDescuento calculadora =
                 new CalculadoraDescuento(reglaDescuento);
 
+        // Conexión y consulta JDBC
         ConexionBD conexionBD = new ConexionBD();
-        String mensajeConexion = conexionBD.probarConexion();
 
+        String mensajeConexion = conexionBD.probarConexion();
+        String productos = conexionBD.consultarProductos();
+
+        // Iniciar interfaz gráfica
         SwingUtilities.invokeLater(() -> {
 
             VentanaDescuento ventana =
                     new VentanaDescuento(calculadora);
 
             ventana.setVisible(true);
-            ventana.mostrarMensaje(mensajeConexion);
+
+            ventana.mostrarMensaje(
+                    mensajeConexion
+                    + "\n\n"
+                    + productos
+            );
         });
     }
 }
