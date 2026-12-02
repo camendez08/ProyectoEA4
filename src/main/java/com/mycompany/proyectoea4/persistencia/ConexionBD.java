@@ -8,30 +8,32 @@ public class ConexionBD {
 
     private String url;
     private String driver;
+    private String usuario;
+    private String password;
 
     public ConexionBD() {
 
         this.url = "jdbc:sqlserver://localhost\\SQLEXPRESS;"
                 + "databaseName=ProyectoEA4;"
                 + "encrypt=true;"
-                + "trustServerCertificate=true;"
-                + "integratedSecurity=true;";
+                + "trustServerCertificate=true;";
 
         this.driver = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
+
+        this.usuario = "Admin";
+        this.password = "Clavebasededatosprueba*";
     }
 
     public String probarConexion() {
 
         try {
 
-            // Cargar el driver JDBC de SQL Server
             Class.forName(driver);
 
-            // try-with-resources cierra automáticamente la conexión
-            try (Connection conexion = DriverManager.getConnection(url)) {
+            try (Connection conexion =
+                    DriverManager.getConnection(url, usuario, password)) {
 
                 return "Conexión exitosa a SQL Server.";
-
             }
 
         } catch (ClassNotFoundException e) {
